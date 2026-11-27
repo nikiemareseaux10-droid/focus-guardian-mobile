@@ -1,0 +1,10 @@
+{
+  "appId": "bf.baobab.focusguardian",
+  "appName": "Focus Guardian",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+  
+}

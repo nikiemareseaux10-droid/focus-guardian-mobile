@@ -1,0 +1,19 @@
+{
+  "name": "focus-guardian-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Focus Guardian Mobile Android wrapper",
+  "scripts": {
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:build": "npx cap sync android && cd android && gradlew.bat assembleDebug",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

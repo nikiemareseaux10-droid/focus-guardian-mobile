@@ -27,6 +27,11 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+      - name: Prepare MediaPipe files
+        run: |
+          mkdir -p www/public/vision www/public/models
+          cp -r node_modules/@mediapipe/tasks-vision/wasm www/public/vision/
+          curl -L -o www/public/models/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
       - name: Build web assets
         run: npm run build:web
 

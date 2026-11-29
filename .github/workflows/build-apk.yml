@@ -27,6 +27,8 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+      - name: Build web assets
+        run: npm run build:web
 
       - name: Generate Android project
         run: npx cap add android

@@ -6,7 +6,7 @@ const ctx = canvas.getContext('2d');
 const el = id => document.getElementById(id);
 let detector = null, stream = null, running = false, calibrating = false, lastTime = 0, sessionStart = 0, pausedTotal = 0, pauseStarted = 0, focusedSecs = 0, awaySecs = 0, closedSecs = 0, yawnSecs = 0, yawnAt = 0, yawnLatch = false, alertCount = 0, distractions = 0, yawns = 0, baseEar = 0, closedAt = 0, awayAt = 0, blinkTimes = [], score = 100;
 let audioCtx = null, alarmOsc = null, alarmGain = null, alarmTimer = null, alarmHigh = false, badSince = 0;
-const ALARM_DELAY_MS = 2000; // délai avant la sirène (en millisecondes)
+const ALARM_DELAY_MS = 15000; // délai avant la sirène (en millisecondes)
 const eyePairs = [[33,160,158,133,153,144],[362,385,387,263,373,380]];
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function ear(l,p){return (dist(l[p[1]],l[p[5]])+dist(l[p[2]],l[p[4]]))/(2*dist(l[p[0]],l[p[3]]))}

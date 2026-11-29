@@ -9,6 +9,7 @@ on:
 jobs:
   build-android:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,13 +23,26 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
 
       - name: Install dependencies
         run: npm install
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Add Android camera permission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '<uses-permission android:name="android.permission.CAMERA" />'
+          if permission not in s:
+              s = s.replace("<application", permission + "\n    <application", 1)
+          p.write_text(s)
+          print("Camera permission added")
+          PY
 
       - name: Sync Capacitor
         run: npx cap sync android

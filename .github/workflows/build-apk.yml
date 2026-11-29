@@ -54,6 +54,12 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Set app icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0b7cf5'
+
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 

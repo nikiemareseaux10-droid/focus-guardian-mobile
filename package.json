@@ -2,7 +2,7 @@
   "name": "focus-guardian-mobile",
   "version": "1.0.1",
   "private": true,
-  "description": "Focus Guardian Mobile Android wrapper with locally bundled MediaPipe",
+  "description": "Wrapper Android Focus Guardian Mobile avec MediaPipe intégré localement",
   "scripts": {
     "build:web": "vite build --config vite.config.js",
     "android:sync": "npx cap sync android",
@@ -12,6 +12,7 @@
     "@capacitor/core": "^7.4.3",
     "@capacitor/android": "^7.4.3",
     "@mediapipe/tasks-vision": "^0.10.14"
+  },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
     "vite": "^6.4.1"
